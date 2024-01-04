@@ -1,4 +1,5 @@
 - [Home](Home)
 - [Onboarding](Onboarding)
+- [Vision and values](Vision-and-values)
 - Computing
   - [OS setup](OS-setup)
