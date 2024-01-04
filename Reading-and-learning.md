@@ -31,3 +31,22 @@ Keep a track of what you are reading on `Zotero`. If it's good, share it with th
 
 - Eric Ma. [X](https://twitter.com/ericmjl)/[site](https://ericmjl.github.io/)/[GitHub](https://github.com/ericmjl)
 - Rémi Louf. [X](https://twitter.com/remilouf)/[GitHub](https://github.com/rlouf)
+
+## Learning
+
+### Scientific writing
+
+### Statistics and machine learning
+
+- [Richard McElreath's Statistcal Rethinking lectures](https://www.youtube.com/@rmcelreath/playlists)
+- [Youtube series by mathematicalmonk](https://www.youtube.com/@mathematicalmonk)
+- [Youtube series by Ben Lambert](https://www.youtube.com/@SpartacanUsuals)
+
+### Coding
+
+- Learn the [command line](https://github.com/moriahtaylor1/teaching-materials/blob/main/infographics/GIT%20GUIDE%20Part%201%20-%20INTRO.png).
+- Learn [git](https://voyteklab.com/git/git-primer/).
+- Learn R and [reproducible R](https://geanders.github.io/RProgrammingForResearch/reproducible-research-1.html).
+- Learn python.
+- Learn what a code formatter is and what a linter is. Use them (ideally in `pre-commit`. Learn what precommit is.).
+- [Calmcode](https://calmcode.io/) has video tutorials for modern ideas and open source tools.
