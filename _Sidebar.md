@@ -3,4 +3,5 @@
 - [Vision and values](Vision-and-values)
 - Computing
   - [OS setup](OS-setup)
+  - [HPC](HPC)
 - [Reading and learning](Reading-and-learning)
