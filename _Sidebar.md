@@ -1,4 +1,4 @@
 - [Home](Home)
 - [Onboarding](Onboarding)
 - Computing
-  - [OS setup](OS setup)
+  - [OS setup](OS-setup)
