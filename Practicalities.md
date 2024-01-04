@@ -2,7 +2,7 @@
 
 Who to know, IT stuff like laptop, booking a room
 
-## SPARK Lab stuff
+## SPARK Lab stuff
 
 ### Meetings
 
