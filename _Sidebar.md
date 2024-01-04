@@ -6,3 +6,4 @@
   - [HPC](HPC)
   - [Coding resources](https://github.com/sparklabnyc/resources/wiki/Reading-and-learning#coding)
 - [Reading and learning](Reading-and-learning)
+- [Practicalities](Practicalities)
