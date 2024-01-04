@@ -42,7 +42,7 @@ Keep a track of what you are reading on `Zotero`. If it's good, share it with th
 - [Youtube series by mathematicalmonk](https://www.youtube.com/@mathematicalmonk)
 - [Youtube series by Ben Lambert](https://www.youtube.com/@SpartacanUsuals)
 
-### Coding
+### Coding
 
 - Learn the [command line](https://github.com/moriahtaylor1/teaching-materials/blob/main/infographics/GIT%20GUIDE%20Part%201%20-%20INTRO.png).
 - Learn [git](https://voyteklab.com/git/git-primer/).
