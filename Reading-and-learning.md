@@ -27,7 +27,7 @@ Keep a track of what you are reading on `Zotero`. If it's good, share it with th
 - John Burn-Murdoch. [X](https://twitter.com/jburnmurdoch)
 - Colin Angus. [X](https://twitter.com/VictimOfMaths)
 
-### Coding
+### Software engineering
 
 - Eric Ma. [X](https://twitter.com/ericmjl)/[site](https://ericmjl.github.io/)/[GitHub](https://github.com/ericmjl)
 - Rémi Louf. [X](https://twitter.com/remilouf)/[GitHub](https://github.com/rlouf)
