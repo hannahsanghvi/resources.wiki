@@ -1,7 +1,7 @@
 ## Prerequisites
 
-1. Computer set up with working python and R installations.
-2. GitHub set up (ideally with SSH).
+1. [Computer set up](OS-setup) with working python and R installations.
+2. GitHub set up (ideally with [SSH](OS-setup#ssh-setup)).
 
 ## Starting a project from a template
 
