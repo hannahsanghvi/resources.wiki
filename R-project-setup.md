@@ -14,7 +14,7 @@
 
 Instructions taken from [GitHub docs](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#adding-a-local-repository-to-github-using-git).
 
-5. Create a new repository on GitHub (probably through `sparklabnyc`, but from your personal account if needed). Try and use the same name as the local project folder name for simplicity (although not strictly necessary). Do not initialise the new repository with README, license, or gitignore files because these will clash with the template.
+5. Create a new repository on GitHub (probably through `sparklabnyc`, but from your personal account if needed). Try and use the same name as the local project folder name for simplicity (although not strictly necessary). __Do not__ initialise the new repository with README, license, or gitignore files because these will clash with the template.
 6. From the project folder, run `git remote add origin REMOTE-URL` where `REMOTE-URL` matches the GitHub project, something like `git@github.com/sparklabnyc/projectname.git`. Verify the remote is set up correctly `git remote -v`.
 7. Push local changes to the GitHub remote with `git push -u origin main`.
 
