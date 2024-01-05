@@ -1,4 +1,4 @@
-This is the lab wiki. For more info about our team, research, blog and publications see [rmp15.github.io](https://rmp15.github.io/).
+This is the lab wiki. For more info about our team, research, blog and publications see [sparklabnyc.github.io](https://sparklabnyc.github.io/).
 
 ## Have a question?
 
