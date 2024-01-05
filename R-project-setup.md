@@ -1,5 +1,3 @@
-# R project setup
-
 ## Prerequisites
 
 1. Computer set up with working python and R installations.
