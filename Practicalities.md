@@ -12,7 +12,7 @@ Schedule of presentations:
 ### Templates and documents
 
 - Paper template
-- R repo template
+- [R repo template](R-project-setup)
 
 ## Funding
 
