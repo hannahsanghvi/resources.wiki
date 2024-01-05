@@ -5,6 +5,8 @@
 
 ## Starting a project from a template
 
+We will use the [`sparklabnyc/cookiecutter-r-project`](https://github.com/sparklabnyc/cookiecutter-r-project) template.
+
 1. Create a new environment with `mamba create --name cookiecutter-env cookiecutter pre-commit`. Activate this environment with `mamba activate cookiecutter-env`.
 2. In the folder you want the project, run `cookiecutter gh:sparklabnyc/cookiecutter-r-project`. You will be prompted to answer a series of questions about your project, which will help fill out the template.
 
