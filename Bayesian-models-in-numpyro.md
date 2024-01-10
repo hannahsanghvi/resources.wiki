@@ -25,12 +25,77 @@ for column in df.columns:
 ## numpyro model
 ### Age effect
 
+RW
+
 ### Spatial effects
+
+RW
 
 ### Temporal effects
 
+Slopes, RW
+
 ### Interactions
+
+Type I, type II
 
 ### Covariates
 
-## An example: age-time interaction
+e.g. Race
+
+## An example: age-time interaction model
+
+## Further reading
+
+### Bigger examples
+
+For an example with age-space-time see the [numpyro docs](https://num.pyro.ai/en/stable/examples/mortality.html)
+
+For a more advance example with ICAR, see the [ICAR](https://github.com/theorashid/mortality-statsmodel/blob/master/mortality_statsmodel/car.py) and [nested](https://github.com/theorashid/mortality-statsmodel/blob/master/mortality_statsmodel/nested.py) models.
+
+## Notes on reparam
+
+```python
+@numpyro.handlers.reparam(
+    config={
+        k: LocScaleReparam(0)
+        for k in [
+            "age_drift",
+            "age_time_drift",
+        ]
+    }
+)
+def model_age_time_interaction(
+    age_id: Int[Array, "data"],
+    time_id: Int[Array, "data"],
+    population: Int[Array, "data"],
+    deaths: Optional[Int[Array, "data"]] = None,
+) -> None:
+```
+
+## Notes on typing
+
+Type Hints. Static type checking
+
+Python is a dynamically typed language.
+
+
+```python
+@jaxtyped(typechecker=beartype)
+def model_age_time_interaction(
+    age_id: Int[Array, "data"],
+    time_id: Int[Array, "data"],
+    population: Int[Array, "data"],
+    deaths: Optional[Int[Array, "data"]] = None,
+) -> None:
+```
+
+```python
+def model_age_time_interaction(age_id, time_id, population, deaths=None)
+```
+
+but there is nothing to stop the user passing `age_id="r", population=True, deaths=12.34), which of course makes no sense.
+
+Without `beartype`, these are just hints and python will let it happen.
+With `beartype`, these are now checked.
+`jaxtyping` makes sure all the dimensions of the input arrays match, "data" in this case.
