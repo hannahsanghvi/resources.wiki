@@ -2,6 +2,8 @@
 
 ## Spatial effects
 
-## Temporal effects
+## Temporal effects
 
 ## Interactions
+
+## Covariates
