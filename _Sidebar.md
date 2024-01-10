@@ -1,6 +1,9 @@
 - [Home](Home)
 - [Onboarding](Onboarding)
 - [Vision and values](Vision-and-values)
+- Projects
+  - Bayesian modelling for environmental health
+    - [Simulating mortality data](Simulating-mortality-data)
 - Computing
   - [OS setup](OS-setup)
   - [HPC](HPC)
