@@ -1,5 +1,3 @@
-## Simulating mortality data
-
 It's useful to be able to check your model against simulated data for 2 reasons:
 
 1. Deaths are identifiable and cannot be shared around
