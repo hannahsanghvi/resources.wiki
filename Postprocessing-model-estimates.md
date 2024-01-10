@@ -1,0 +1,1 @@
+We get death rates and we want to convert them into usable quantities (e.g. probability of dying, life expectancy)
