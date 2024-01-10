@@ -22,9 +22,9 @@ How I find funding:
 
 ### PhD funding
 
-### Postdoc fellowship funding
+### Postdoc fellowship funding
 
-### Travel grants funding
+### Travel grants funding
 
 ## Conferences and summer schools to attend
 
