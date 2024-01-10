@@ -3,7 +3,7 @@
 - [Vision and values](Vision-and-values)
 - Projects
   - Bayesian modelling for environmental health
-    - [Modelling with `numpyro`](Modelling-with-numpyro)
+    - [Bayesian models in `numpyro`](Bayesian-models-in-numpyro)
     - [Postprocessing model estimates](Postprocessing-model-estimates)
     - [Simulating mortality data](Simulating-mortality-data)
 - Computing
