@@ -53,7 +53,7 @@ For an example with age-space-time see the [numpyro docs](https://num.pyro.ai/en
 
 For a more advance example with ICAR, see the [ICAR](https://github.com/theorashid/mortality-statsmodel/blob/master/mortality_statsmodel/car.py) and [nested](https://github.com/theorashid/mortality-statsmodel/blob/master/mortality_statsmodel/nested.py) models.
 
-## Notes on reparam
+### Notes on reparam
 
 ```python
 @numpyro.handlers.reparam(
@@ -73,7 +73,7 @@ def model_age_time_interaction(
 ) -> None:
 ```
 
-## Notes on typing
+### Notes on typing
 
 Type Hints. Static type checking
 
