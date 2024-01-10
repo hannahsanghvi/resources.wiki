@@ -22,13 +22,15 @@ df = df.assign(
 for column in df.columns:
     np.save(f'{column}.npy', df[column].values)
 ```
+## numpyro model
+### Age effect
 
-## Age effect
+### Spatial effects
 
-## Spatial effects
+### Temporal effects
 
-## Temporal effects
+### Interactions
 
-## Interactions
+### Covariates
 
-## Covariates
+## An example: age-time interaction
