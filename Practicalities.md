@@ -14,6 +14,7 @@ Schedule of presentations:
 - Paper template
 - Publishing data on GitHub upon paper publication
 - [R repo template](R-project-setup)
+- Research goals plan
 
 ## Funding
 
