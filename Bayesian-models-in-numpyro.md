@@ -1,6 +1,6 @@
 ## numpyro model
 
-### Age effect
+### Age effects
 
 We want to enforce similarity over adjacent age groups.
 One way of doing this is with random walk priors $A_a \sim \mathcal{N}(A_{a-1}, \sigma_A^2)$.
