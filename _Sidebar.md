@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Onboarding](Onboarding)
 - [Vision and values](Vision-and-values)
+- Manuscript templates
 - PhD student milestones
 - Talking to the press
 - Projects
