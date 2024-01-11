@@ -218,9 +218,21 @@ def model_age_time_interaction(age_id, time_id, population, deaths):
 
 ### Bigger examples
 
-For an example with age-space-time see the [numpyro docs](https://num.pyro.ai/en/stable/examples/mortality.html)
+[numpyro docs example](https://num.pyro.ai/en/stable/examples/mortality.html):
 
-For a more advance example with ICAR, see the [ICAR](https://github.com/theorashid/mortality-statsmodel/blob/master/mortality_statsmodel/car.py) and [nested](https://github.com/theorashid/mortality-statsmodel/blob/master/mortality_statsmodel/nested.py) models.
+- Binomial likelihood
+- Global intercept and slope
+- Age group-specific intercepts and slopes (random walk)
+- Two-tier nested hierarchy of random effects over space, intercepts and slopes
+- Temporal non-linear random walk
+
+[mortality-statsmodel](https://github.com/theorashid/mortality-statsmodel):
+- Binomial likelihood
+- Global intercept and slope
+- Age group-specific intercepts and slopes (random walk)
+- Spatial intercept and slopes, either [three-tier nested hierarchy of random effects](https://github.com/theorashid/mortality-statsmodel/blob/master/mortality_statsmodel/nested.py) or [ICAR](https://github.com/theorashid/mortality-statsmodel/blob/master/mortality_statsmodel/car.py)
+- Age-space IID (type I) interaction
+- Age-time type II interaction
 
 ### Notes on reparam
 
