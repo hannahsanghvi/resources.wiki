@@ -15,4 +15,5 @@
   - [R project template](R-project-setup)
   - [Coding resources](https://github.com/sparklabnyc/resources/wiki/Reading-and-learning#coding)
 - [Reading and learning](Reading-and-learning)
+- Lab meetings
 - [Practicalities](Practicalities)
