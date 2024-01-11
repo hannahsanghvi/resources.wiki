@@ -2,8 +2,8 @@ First of all, welcome!
 
 When joining the lab, here are a few things you need to do:
 
-- Get added to [The Team](https://sparklabnyc.github.io/site/the_team.html) (if not already there).
-- Get added to the lab [Slack](https://sparklabnyc.slack.com/).
+- Get officially added to members of [The Team](https://sparklabnyc.github.io/site/the_team.html) (if not already there) by asking Robbie.
+- Get added to the lab [Slack](https://sparklabnyc.slack.com/) by asking Robbie for an invite.
 - See [here](https://www.publichealth.columbia.edu/academics/departments/environmental-health-sciences) for more practical things in the department
 - [Computing setup](OS-setup)
   - Get a GitHub account (if you are a student, or a teacher, [sign up to GitHub Education](https://education.github.com/discount_requests/application) to access Pro and Copilot.
