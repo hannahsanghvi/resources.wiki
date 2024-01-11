@@ -133,7 +133,29 @@ with age_plate, time_plate:
 
 ### Categorical and linear covariates
 
-e.g. Race
+There are two ways to encode categorical variables.
+Firstly, using random effects.
+This works the same as the age group above variable, but without the cumulative sum.
+i.e. just a mean-zero normal
+
+```python
+with numpyro.plate("race", size=N_race):
+    race_effect = numpyro.sample("race_effect", dist.Normal(0, sigma_race))
+```
+
+Secondly, we can use fixed effects.
+For a small number of categories, I would propose using fixed effects.
+This can be incorporated into a model by one-hot encoding the variables and passing in a matrix `X`.
+Note, fixed effects are relative, so you need a reference category (e.g. measuring the effect of Black relative to reference category White).
+The matrix `X` can include other fixed effects, including continuous variables, where the effect is a linear slope.
+In the model, it will look like
+
+```python
+with numpyro.plate("covariates", size=N_covariates):
+    beta_covariates = numpyro.sample("beta_covariates", dist.Normal(0, 1)) # prior for each independent covariate effect
+covariate_effects = jnp.dot(X, beta_covariates)
+```
+
 
 ## An example: age-time interaction model
 
@@ -245,7 +267,7 @@ def model_age_time_interaction(age_id, time_id, population, deaths):
 - Age-space IID (type I) interaction
 - Age-time type II interaction
 
-### Notes on reparam
+### Notes on reparametrisation
 
 The default sampler is NUTS, which is a variant of HMC.
 NUTS samplers work better in a [non-centred parametrisation](https://mc-stan.org/docs/stan-users-guide/reparameterization.html), i.e. they prefer $\beta = \mu + \sigma \cdot \mathcal{N}(0, 1)$ to the equivalent $\beta \sim \mathcal{N}(\mu, \sigma^2)$.
