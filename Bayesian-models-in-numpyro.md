@@ -267,11 +267,18 @@ def model_age_time_interaction(
 
 ### Notes on typing
 
-Type Hints. Static type checking
+This is another way to make sure the users pass the correct type of data to the model and helps prevent errors.
 
 Python is a dynamically typed language.
+Recent versions of python have allowed for static typing in the form of type hints.
 
+In this way, we can convert the basic function definition
 
+```python
+def model_age_time_interaction(age_id, time_id, population, deaths=None)
+```
+
+to the equivalent, but strongly typed
 ```python
 @jaxtyped(typechecker=beartype)
 def model_age_time_interaction(
@@ -282,15 +289,11 @@ def model_age_time_interaction(
 ) -> None:
 ```
 
-```python
-def model_age_time_interaction(age_id, time_id, population, deaths=None)
-```
+In the first basic model, there is nothing to stop the user passing the arguments `age_id="r", population=True, deaths=12.34`, which of course makes no sense.
+Although these are just type _hints_, by using the decorator `@jaxtyped(typechecker=beartype)`, these types are enforced and the model throws an error if the user passes something faulty.
+Read more about the [`beartype`](https://github.com/beartype/beartype) project here.
 
-but there is nothing to stop the user passing `age_id="r", population=True, deaths=12.34), which of course makes no sense.
-
-Without `beartype`, these are just hints and python will let it happen.
-With `beartype`, these are now checked.
-`jaxtyping` makes sure all the dimensions of the input arrays match, "data" in this case.
+Further, [`jaxtyping`](https://github.com/google/jaxtyping) makes sure all the shape and dtype of jax arrays match (the dimension `"data"` in this case).
 
 ## Preprocessing the data
 
