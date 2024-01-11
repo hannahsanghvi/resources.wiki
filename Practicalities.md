@@ -1,13 +1,26 @@
-## SPH Columbia stuff
+## MSPH Columbia stuff
 
-Who to know, IT stuff like laptop, booking a room
+- To book a room in ARB, please email Brandy Coleman (bc2892@cumc.columbia.edu) with the date and time of the booking.
 
 ## SPARK Lab stuff
 
 ### Meetings
 
-Regular group meeting held every XX.
-Schedule of presentations:
+Regular group meeting held once a month usually on a Wednesday (if you don't have the next one booked in your calendar you should so ask Robbie).
+
+__Schedule of presentations__:
+
+__2024__
+
+January
+
+Theo Rashid talking about Bayesian spatiotemporal modelling template
+
+Robbie discussing lab values
+
+__2023__
+
+To add previous meetings
 
 ### Templates and documents
 
