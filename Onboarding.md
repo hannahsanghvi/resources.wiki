@@ -1,3 +1,5 @@
+First of all, welcome!
+
 When joining the lab, here are a few things you need to do:
 
 - Get added to [The Team](https://sparklabnyc.github.io/site/the_team.html) (if not already there).
