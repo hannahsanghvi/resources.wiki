@@ -1,12 +1,43 @@
 ## numpyro model
 
 This page provides guidance for the models in `bayesian-envhealth-models` [repo](https://github.com/sparklabnyc/bayesian-envhealth-models/blob/main/src/bayesian_envhealth_models/models.py).
+The user should be able to build up models based on these building blocks.
 
 ### Likelihoods
 
 Binomial
 
+```python
+latent_rate = # effects making up logit-transformed rate
+
+with numpyro.plate("N", size=N):
+    mu_logit = latent_rate[age_id, time_id]
+    numpyro.sample(
+        "deaths",
+        # no need for a logit transform with numpyro
+        # it can cope with inputting the logits directly
+        dist.Binomial(total_count=population, logits=mu_logit),
+        # this is where the model sees the data - the number of deaths
+        obs=deaths,
+    )
+```
+
 Poisson
+
+```python
+latent_rate = # effects making up log-transformed rate
+
+with numpyro.plate("N", size=N):
+    # offset for population
+    # equivalent in other PPLs of:
+    # log(mu[i]) <- log(n[i]) + lograte[age[i], time[i]]
+    mu = jnp.exp(jnp.log(population) + latent_rate[age_id, time_id])
+    numpyro.sample(
+        "deaths",
+        dist.Poisson(rate=mu),
+        obs=deaths,
+    )
+```
 
 ### Age effects
 
