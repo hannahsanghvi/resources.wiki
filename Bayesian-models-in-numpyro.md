@@ -54,11 +54,32 @@ spatial_effect = spatial_scale * spatial_effect_raw
 
 ### Temporal effects
 
-Slopes, RW
+For annual data, we would consider linear slopes for trends ($\beta t$) and random walk priors (as above for age) for 
+Seasonality is more complicated but there are [examples in the numpyro documentation](https://num.pyro.ai/en/stable/tutorials/time_series_forecasting.html).
 
 ### Interactions
 
-Type I, type II
+[Space-time interactions](https://onlinelibrary.wiley.com/doi/10.1002/1097-0258%2820000915/30%2919%3A17/18%3C2555%3A%3AAID-SIM587%3E3.0.CO%3B2-%23) (for example, although could be age-time or race-time) could range from fully independent, to each spatial unit having independent temporal patterns, to inseparable space-time variation where interactions borrow strength across neighbouring spatial units and neighbouring time periods.
+The most common types are fully independent (Type I) and each spatial unit having independent temporal patterns (type II).
+
+A type I interaction is specified as 
+
+```python
+with age_plate, space_plate:
+    age_space_interaction = numpyro.sample("age_space_interaction", dist.Normal(0, sigma_age_space))
+```
+
+A type II interaction where the temporal effects are separate random walks for each age group can be adapted from the random walk implementation above
+
+```python
+with age_plate, time_plate:
+    # two plates make `age_time_drift` a 2d array with size `(N_age, N_t - 1)`
+    age_time_drift = numpyro.sample(
+        "age_time_drift", dist.Normal(0, sigma_rw_age_time)
+    )
+    # we pad the array with a 0 for identifiability
+    age_time_effect = jnp.pad(jnp.cumsum(age_time_drift, -1), [(0, 0), (1, 0)])
+```
 
 ### Covariates
 
