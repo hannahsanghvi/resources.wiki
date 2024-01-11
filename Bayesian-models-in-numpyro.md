@@ -81,7 +81,7 @@ with age_plate, time_plate:
     age_time_effect = jnp.pad(jnp.cumsum(age_time_drift, -1), [(0, 0), (1, 0)])
 ```
 
-### Covariates
+### Categorical and linear covariates
 
 e.g. Race
 
