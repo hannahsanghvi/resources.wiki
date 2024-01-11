@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Onboarding](Onboarding)
 - [Vision and values](Vision-and-values)
+- PhD student milestones
 - Projects
   - Bayesian modelling for environmental health
     - [Bayesian models in numpyro](Bayesian-models-in-numpyro)
