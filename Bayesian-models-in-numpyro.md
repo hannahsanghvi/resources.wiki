@@ -107,47 +107,78 @@ The code below is annotated to explain how each effect is built up.
 
 ```python
 def model_age_time_interaction(age_id, time_id, population, deaths):
-    N = len(population)
-    N_age = len(np.unique(age_id))
-    N_t = len(np.unique(time_id))
+    N = len(population)            # size of the data
+    N_age = len(np.unique(age_id)) # number of age groups
+    N_t = len(np.unique(time_id))  # number of time steps
 
-    # plates
+    # plates control the `size` of the effect, and replace `for i in 1:N_age` in other PPLs
+    # the argument `dim` helps us keep track of shapes and allows for clever broadcasting
+    # the `dim=-2` argument means any `numpyro.sample` statement within `age_plate` will
+    # have shape `(N_age, 1)` rather than just `(N_age,)` – there has been an extra dimension
+    # created here meaning all age effects are in the 2nd rightmost dim and all time effects
+    # are in the rightmost (`-1`) dim.
+    # There is more information on shapes in the docs https://pyro.ai/examples/tensor_shapes.html
+    # and in this post by Eric Ma https://ericmjl.github.io/blog/2019/5/29/reasoning-about-shapes-and-probability-distributions/
     age_plate = numpyro.plate("age_groups", size=N_age, dim=-2)
     time_plate = numpyro.plate("time", size=(N_t - 1), dim=-1)
 
     # hyperparameters
     slope = numpyro.sample("slope", dist.Normal(loc=0.0, scale=1.0))
-    sigma_rw_age = numpyro.sample("sigma_rw_age", dist.HalfNormal(1.0))
+    sigma_rw_age = numpyro.sample("sigma_rw_age", dist.HalfNormal(1.0)) # Half-Normal is a good prior for positive sd effects
     sigma_rw_age_time = numpyro.sample("sigma_rw_age_time", dist.HalfNormal(1.0))
 
     # slope over time is the same as adding slope at each timestep
-    slope_cum = slope * jnp.arange(N_t)
+    slope_cum = slope * jnp.arange(N_t) # jnp.arange is [0, 1, ..., N_t], so this becomes [0, 1 * slope, ..., N_t * slope] 
 
     # random walk over age
     with age_plate:
         age_drift_scale = jnp.pad(
             jnp.broadcast_to(sigma_rw_age, N_age - 1),
             (1, 0),
-            constant_values=10.0,  # pad so first term is the intercept, prior N(0, 10)
-        )[:, jnp.newaxis]
+            # pad so first term is the intercept, prior N(0, 10)
+            # this is a bit fancy really
+            # we could also just have an effect of size `N_age - 1`
+            # do the cumsum and then pad the first term with zero for identifiability (as above)
+            constant_values=10.0,
+        )[:, jnp.newaxis] # manually turn this from shape `(N_age,)` to `(N_age, 1)` using `jnp.newaxis`
+        # `numpyro.sample` statement within `age_plate` will have shape `(N_age, 1)`
         age_drift = numpyro.sample("age_drift", dist.Normal(0, age_drift_scale))
+        # needs to be applied over the age dimension, i.e. `dim=-2`
         age_effect = jnp.cumsum(age_drift, -2)
 
     # age-time random walk (type II) interaction
     with age_plate, time_plate:
+        # random sample of shape `(N_age, N_t - 1)`
         age_time_drift = numpyro.sample(
             "age_time_drift", dist.Normal(0, sigma_rw_age_time)
         )
+        # cumulative sum over the time dimension (`dim=-1`) and then pad the time dimension with 0 for identifiability
+        # so shape of effect becomes `(N_age, N_t)`
         age_time_effect = jnp.pad(jnp.cumsum(age_time_drift, -1), [(0, 0), (1, 0)])
 
+    # this is where the shape magic happens
+    # `slope_cum` has shape `(N_t,)`
+    # `age_effect` has shape `(N_age, 1)`
+    # `age_time_effect` has shape `(N_age, N_t)`
+    # we add these things with different shapes
+    # the age effect with be "broadcasted" (repeated) over each time step
+    # i.e. the age effect is the same in each time step
+    # the same happens for the `slope_cum` over age groups
+    # `latent_rate` has shape `(N_age, N_t)`
     latent_rate = slope_cum + age_effect + age_time_effect
 
     # likelihood
     with numpyro.plate("N", size=N):
+        # this line plucks out the right `latent_rate` according to the dataset
+        # for example, if the row in the data was age group 3 and time step 17
+        # it would pick out `latent_rate[3, 17]`
         mu_logit = latent_rate[age_id, time_id]
         numpyro.sample(
             "deaths",
+            # no need for a logit transform with numpyro
+            # it can cope with inputting the logits directly
             dist.Binomial(total_count=population, logits=mu_logit),
+            # this is where the model sees the data - the number of deaths
             obs=deaths,
         )
 ```
