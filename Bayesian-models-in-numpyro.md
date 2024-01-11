@@ -11,7 +11,7 @@ Binomial
 latent_rate = # effects making up logit-transformed rate
 
 with numpyro.plate("N", size=N):
-    mu_logit = latent_rate[age_id, time_id]
+    mu_logit = latent_rate[...]
     numpyro.sample(
         "deaths",
         # no need for a logit transform with numpyro
@@ -30,13 +30,24 @@ latent_rate = # effects making up log-transformed rate
 with numpyro.plate("N", size=N):
     # offset for population
     # equivalent in other PPLs of:
-    # log(mu[i]) <- log(n[i]) + lograte[age[i], time[i]]
-    mu = jnp.exp(jnp.log(population) + latent_rate[age_id, time_id])
+    # log(mu[i]) <- log(n[i]) + lograte[...]
+    mu = jnp.exp(jnp.log(population) + latent_rate[...])
     numpyro.sample(
         "deaths",
         dist.Poisson(rate=mu),
         obs=deaths,
     )
+```
+
+Normal (not appropriate for count data, but maybe for continuous environmental variables like temperature
+
+```python
+mean = # effects making up (identity-transformed (not)) mean
+sigma = numpyro.sample("sigma", dist.HalfNormal(5.0)
+
+with numpyro.plate("N", size=N):
+    mu = mean[...]
+    numpyro.sample("outcome", dist.Normal(loc=mu, scale=sigma), obs=outcome)
 ```
 
 ### Age effects
