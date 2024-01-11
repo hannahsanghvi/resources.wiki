@@ -14,7 +14,7 @@ __2024__
 
 January
 
-Theo Rashid talking about Bayesian spatiotemporal modelling template
+Theo Rashid talking about Bayesian spatiotemporal modelling template and lab wiki
 
 Robbie discussing lab values
 
