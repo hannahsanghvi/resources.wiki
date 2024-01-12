@@ -4,7 +4,9 @@
 - Ethics and IRB
    - Do I need IRB?
    - RASCAL
-- Manuscript templates
+- Document templates
+   - Goals planning
+   - Manuscripts
 - PhD student milestones
 - Outreach
    - Community work
