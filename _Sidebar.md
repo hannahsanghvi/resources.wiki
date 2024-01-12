@@ -1,28 +1,38 @@
 - [Home](Home)
 - [Onboarding](Onboarding)
-- [Vision and values](Vision-and-values)
-- Ethics and IRB
-   - Do I need IRB?
-   - RASCAL
-- Document templates
-   - Goals planning
-   - Manuscripts
-- PhD student milestones
-- Outreach
-   - Community work
-   - Talking to the press
-- Projects
+- Brief overview of the lab
+- About the lab
+   - [Vision and values](Vision-and-values)
+   - Lab members
+- Research
   - Tropical cyclones 
+  - Flooding
   - HEATE
   - Bayesian modelling for environmental health
     - [Bayesian models in numpyro](Bayesian-models-in-numpyro)
     - [Postprocessing model estimates](Postprocessing-model-estimates)
     - [Simulating mortality data](Simulating-mortality-data)
-- Computing
-  - [OS setup](OS-setup)
-  - [HPC](HPC)
-  - [R project template](R-project-setup)
-  - [Coding resources](https://github.com/sparklabnyc/resources/wiki/Reading-and-learning#coding)
-- [Reading and learning](Reading-and-learning)
-- Lab meetings
-- [Practicalities](Practicalities)
+  - Mental health
+  - Aging 
+  - Disparities
+- Lab infrastructure and resources
+   - Ethics and IRB
+      - Do I need IRB?
+      - RASCAL
+   - Document templates
+      - Goals planning
+      - Manuscripts
+   - PhD student milestones
+   - Outreach
+      - Community work
+      - Talking to the press
+   - Computing
+     - [OS setup](OS-setup)
+     - [HPC](HPC)
+     - [R project template](R-project-setup)
+     - [Coding resources](https://github.com/sparklabnyc/resources/wiki/Reading-and-learning#coding)
+   - [Reading and learning](Reading-and-learning)
+   - Lab meetings
+   - [Practicalities](Practicalities)
+- Courses and training
+- Contact
