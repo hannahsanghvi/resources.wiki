@@ -1,10 +1,13 @@
 - [Home](Home)
 - [Onboarding](Onboarding)
 - [Vision and values](Vision-and-values)
+- Ethics and IRB
+   - RASCAL
 - Manuscript templates
 - PhD student milestones
 - Talking to the press
 - Projects
+  - HEATE
   - Bayesian modelling for environmental health
     - [Bayesian models in numpyro](Bayesian-models-in-numpyro)
     - [Postprocessing model estimates](Postprocessing-model-estimates)
