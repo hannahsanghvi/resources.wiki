@@ -7,6 +7,7 @@
 - PhD student milestones
 - Talking to the press
 - Projects
+  - Tropical cyclones 
   - HEATE
   - Bayesian modelling for environmental health
     - [Bayesian models in numpyro](Bayesian-models-in-numpyro)
