@@ -328,7 +328,7 @@ Further, [`jaxtyping`](https://github.com/google/jaxtyping) makes sure all the s
 
 Running a model is great, but you need to check the inference has converged.
 `arviz` has inbuilt methods for this.
-The most important thing is to check the `rhat` column is all below 1.01 (although 1.05 is also a reasonable threshold).
+The most important thing is to check the `r_hat` column values in the summary are all below 1.01 (although 1.05 is also a reasonable threshold).
 
 ```python
 import arviz as az
