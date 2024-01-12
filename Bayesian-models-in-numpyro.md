@@ -324,6 +324,20 @@ Read more about the [`beartype`](https://github.com/beartype/beartype) project h
 
 Further, [`jaxtyping`](https://github.com/google/jaxtyping) makes sure all the shape and dtype of jax arrays match (the dimension `"data"` in this case).
 
+## Check convergence
+
+Running a model is great, but you need to check the inference has converged.
+`arviz` has inbuilt methods for this.
+The most important thing is to check the `rhat` column is all below 1.01 (although 1.05 is also a reasonable threshold).
+
+```python
+import arviz as az
+import xarray as xr
+
+ds = xr.open_dataset("../../output/model_age_time_interaction_samples.nc")
+az.summary(ds)
+```
+
 ## Preprocessing the data
 
 Although `csv` files are human-readable, when the dataset gets large the most efficient way of holding data are in binary files.
