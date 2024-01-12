@@ -324,7 +324,7 @@ Read more about the [`beartype`](https://github.com/beartype/beartype) project h
 
 Further, [`jaxtyping`](https://github.com/google/jaxtyping) makes sure all the shape and dtype of jax arrays match (the dimension `"data"` in this case).
 
-## Check convergence
+## Check convergence
 
 Running a model is great, but you need to check the inference has converged.
 `arviz` has inbuilt methods for this.
