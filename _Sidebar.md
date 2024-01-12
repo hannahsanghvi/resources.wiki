@@ -5,7 +5,9 @@
    - RASCAL
 - Manuscript templates
 - PhD student milestones
-- Talking to the press
+- Outreach
+   - Community work
+   - Talking to the press
 - Projects
   - Tropical cyclones 
   - HEATE
