@@ -273,7 +273,7 @@ The default sampler is NUTS, which is a variant of HMC.
 NUTS samplers work better in a [non-centred parametrisation](https://mc-stan.org/docs/stan-users-guide/reparameterization.html), i.e. they prefer $\beta = \mu + \sigma \cdot \mathcal{N}(0, 1)$ to the equivalent $\beta \sim \mathcal{N}(\mu, \sigma^2)$.
 However, we usually write models (and the maths) using the centred parametrisation.
 
-numpyro let's use write models in the centred parametrisation, then add a decorator to the model to tell numpyro to evaluate the relevant parameters as non-centred.
+numpyro lets us write models in the centred parametrisation, then add a decorator to the model to tell numpyro to evaluate the relevant parameters as non-centred.
 In the case below, we are telling the model to use the non-centred parametrisations for the `age_drift` and `age_time_drift` parameters.
 
 ```python
