@@ -2,6 +2,7 @@
 - [Onboarding](Onboarding)
 - [Vision and values](Vision-and-values)
 - Ethics and IRB
+   - Do I need IRB?
    - RASCAL
 - Manuscript templates
 - PhD student milestones
