@@ -104,7 +104,7 @@ spatial_effect = spatial_scale * spatial_effect_raw
 
 ### Temporal effects
 
-For annual data, we would consider linear slopes for trends ($\beta t$) and random walk priors (as above for age) for 
+For annual data, we would consider linear slopes for trends ($\beta t$) and random walk priors (as above for age) for nonliearities.
 Seasonality is more complicated but there are [examples in the numpyro documentation](https://num.pyro.ai/en/stable/tutorials/time_series_forecasting.html).
 
 ### Interactions
