@@ -96,13 +96,13 @@ latent_rate = calculate_mx(samples)
 latent_rate = latent_rate.reshape(-1, *latent_rate.shape[-2:]) # stack draws and chains on top of each other
 
 samples = xr.DataArray(
-	latent_rate,
-	coords = {
-		"sample": np.arange(1000),
-		"age": np.arange(0, 85 + 1, 5),
-		"year": np.arange(1990, 2020 + 1)
-	},
-	dims=["sample", "age", "time"]
+    latent_rate,
+    coords = {
+        "sample": np.arange(1000),
+        "age": np.arange(0, 85 + 1, 5),
+        "year": np.arange(1990, 2020 + 1)
+    },
+    dims=["sample", "age", "time"]
 )
 
 samples.to_netcdf("output/model_age_time_interaction_rate.nc")
