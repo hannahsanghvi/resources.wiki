@@ -122,7 +122,7 @@ posterior_q975 <- apply(X = plogis(latent_rate), MARGIN = c(1, 2), FUN = quantil
 Often, we don't present age-specific rates, and instead want to collapse over the age dimension for ease of presentation.
 This is where arrays really come into play.
 We can `apply` functions over the age dimension and preserve all other dimensions, before summarising into quantiles.
-Below is an example for the probability of dying.
+Below is an example for the probability of dying:
 
 ```R
 probs <- future_apply(
@@ -140,5 +140,18 @@ probs <- future_apply(
 ```
 Oftentimes, this is computationally intensive.
 We can parallelise this operation by setting up a cluster and substituting `apply` for `future_apply`.
+
+There are other vectorised functions which work well with arrays.
+For example, below is an example of how to use `sweep` to calculate age-standardised rates.
+
+```R
+# standard population of same length as age dimension
+population
+
+# age-standardised death rates
+# sweep multiplies the rates along the age dimension (1) by the vector population
+deaths <- sweep(death_rates, 1, population, "*")
+asdr <- apply(deaths, MARGIN = c(2, 3, 4), FUN = sum) / sum(population)
+```
 
 Here are links to parallelised examples for calculating [life expectancy](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/england/mx_to_e0.R) ([function](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/england/period_life_table.R)), [probability of dying](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/cancers/cause_to_q.R) ([function](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/cancers/nqx.R)), and [mean age at death](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/cancers/cause_to_mean_age_death.R).
