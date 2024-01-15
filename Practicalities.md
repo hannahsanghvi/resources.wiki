@@ -31,6 +31,8 @@ To add previous meetings
 
 ## Funding
 
+[Questions to consider](https://john.cs.olemiss.edu/~hcc/researchMethods/notes/HeilmeierQuestions.html) when writing a research proposal.
+
 How I find funding:
 
 ### PhD funding
