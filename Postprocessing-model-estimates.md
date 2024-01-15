@@ -108,55 +108,37 @@ samples = xr.DataArray(
 samples.to_netcdf("output/model_age_time_interaction_rate.nc")
 ```
 
-## Calculating health outcomes
+## Calculating health metrics
 
-Often, we don't present age-specific rates, and instead want to collapse over the age dimension.
-
+When presenting age-specific rates, we would not present all the samples.
+Instead, we would summarise over the samples to get a summary measure and credible intervals.
 
 ```R
-args <- lst(
-  region = "LAD",
-  sex = "female",
-  model = "car_as_at"
-)
-
-nc <- tidync(
-  here(
-    "data",
-    "death_rates",
-    str_c(args$region, "_", args$sex, "_", args$model, "_cancers.nc")
-  )
-)
-
-death_rates <- nc |> hyper_array(force = TRUE)
-death_rates <- death_rates$`__xarray_dataarray_variable__`
-death_rates <- abind(death_rates, apply(death_rates, MARGIN = c(1, 2, 3, 4), FUN = sum), along = 5)
-
-system.time(
-  death_rates <- future_apply(
-    X = death_rates,
-    MARGIN = c(1, 2, 4, 5),
-    FUN = nqx,
-    age = hyper_transforms(nc)$age$age,
-    ax = rep(NA, length(hyper_transforms(nc)$age$age)),
-    n = 80,
-    x = 0
-  )
-)
-
-dimnames(death_rates) <- list(
-  year = hyper_transforms(nc)$year$year,
-  LAD = hyper_transforms(nc)$LAD$LAD,
-  sample = hyper_transforms(nc)$sample$index,
-  cause = c(hyper_transforms(nc)$cause$cause, "All cancers")
-)
-
-write_rds(
-  death_rates,
-  here("data", "life_table", str_c(args$region, "_", args$sex, "_", args$model, "_cancers_80q0.rds")),
-)
+posterior_median <- apply(X = plogis(latent_rate), MARGIN = c(1, 2), FUN = median)
+posterior_q025 <- apply(X = plogis(latent_rate), MARGIN = c(1, 2), FUN = quantile, q = 0.025)
+posterior_q975 <- apply(X = plogis(latent_rate), MARGIN = c(1, 2), FUN = quantile, q = 0.975)
 ```
 
-Examples for life expectancy, probability of dying, age-standardised death rates
+Often, we don't present age-specific rates, and instead want to collapse over the age dimension for ease of presentation.
+This is where arrays really come into play.
+We can `apply` functions over the age dimension and preserve all other dimensions, before summarising into quantiles.
+Below is an example for the probability of dying.
 
-Often time intensive. Parallelise
+```R
+probs <- future_apply(
+  X = death_rates,
+  MARGIN = c(2, 3, 4), # act over the age dimension (1) and preserve the other dimensions
+  FUN = nqx,
+  age = seq(0, 85, 5),
+  ax = rep(NA, 18),
+  n = 80,
+  x = 0
+)
+
+# name the dimensions for ease of access in future
+# dimnames(probs) <- list(...)
+```
+Oftentimes, this is computationally intensive.
+We can parallelise this operation by setting up a cluster and substituting `apply` for `future_apply`.
+
+Here are links to parallelised examples for calculating [life expectancy](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/england/mx_to_e0.R) ([function](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/england/period_life_table.R)), [probability of dying](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/cancers/cause_to_q.R) ([function](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/cancers/nqx.R)), and [mean age at death](https://github.com/theorashid/thesis-analysis/blob/main/thesis_analysis/cancers/cause_to_mean_age_death.R).
