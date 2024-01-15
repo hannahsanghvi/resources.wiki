@@ -64,6 +64,6 @@ save_rds(
 
 ## Calculating health outcomes
 
-Often, we don't present age-standardised death rates
+Often, we don't present age-specific rates, and instead want to collapse over the age dimension.
 
-Examples for life expectancy, probability of dyings, age-standardised death rates
+Examples for life expectancy, probability of dying, age-standardised death rates
