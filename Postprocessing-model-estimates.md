@@ -2,7 +2,7 @@ When we get death rates, we want to convert them into usable quantities (e.g. pr
 
 ## Extracting rates
 
-The first step is to extract the model quantities to recreate the death rate.
+The first step is to extract the model quantities that we need to recreate the death rate.
 There are two ways of doing this:
 
 1. Monitor the rates in the model using `numpyro.Deterministic("rates", latent_rate)`, which is expensive and memory intensive but fine for small models.
