@@ -78,7 +78,7 @@ samples = xr.open_dataset("output/model_age_time_interaction_samples.nc"")
 summary = az.summary(
     samples,
     round_to=2,
-    var_names=["sigma", "alpha_age", "beta_age"],
+    var_names=["sigma_rw_age", "sigma_rw_age_time", "slope", "age_drift", "age_time_drift"],
     filter_vars="regex"
 )
 print(summary["r_hat"].max())
@@ -86,7 +86,7 @@ print(summary["r_hat"].max())
 def calculate_mx(idata):
     N_t = idata.posterior.age_time_drift.age_time_drift_dim_0.max().values
     slope_cum = idata.posterior.slope.to_numpy() * np.arange(N_t)
-    age_effect = np.cumsum(idata.posterior.alpha_age_drift.to_numpy(), axis=-2)
+    age_effect = np.cumsum(idata.posterior.age_drift.to_numpy(), axis=-2)
     age_time_effect = np.pad(np.cumsum(idata.posterior.age_time_drift, -1), [(0, 0), (1, 0)])
 	
     latent_rate = slope_cum + age_effect + age_time_effect
