@@ -1,71 +1,69 @@
-We get death rates and we want to convert them into usable quantities (e.g. probability of dying, life expectancy)
+When we get death rates, we want to convert them into usable quantities (e.g. probability of dying, life expectancy).
 
+## Extracting rates
+
+The first step is to extract the model quantities to recreate the death rate.
+There are two ways of doing this:
+
+1. Monitor the rates in the model using `numpyro.Deterministic("rates", latent_rate)`, which is expensive and memory intensive but fine for small models.
+2. Remake the latent rates from the variables. An example is below. The basic idea is to get the data into an array in `R`, which makes it easy to calculate summary statistics along different axes using `apply`. Note, for really large model outputs, you might want to consider only the variables required for the paper (e.g., just the first and last year).
 
 ```R
-library(ncdf4)
+library(RNetCDF)
+library(tidyverse)
 
-nc <- nc_open("G:/Small Area Methodology 2/numpyro/MSOA_female_nested_as_at.nc")
+nc <- open.nc("output/model_age_time_interaction_samples.nc")
 
+vars <- c("slope", "age_drift", "age_time_drift")
 
-alpha_s3 <- ncvar_get(nc, "posterior/alpha_s3")
-alpha_age_drift <- ncvar_get(nc, "posterior/alpha_age_drift")
-beta_s3 <- ncvar_get(nc, "posterior/beta_s3")
-xi <- ncvar_get(nc, "posterior/xi")
-gamma_drift <- ncvar_get(nc, "posterior/gamma_drift")
+N_t <- 31
+time <- 1990:2020
+N_age <- 18
+ages <- seq(0, 85, 5)
+N_draws <- 500
+N_chains <- 2
 
-alpha_age <- apply(X = alpha_age_drift, MARGIN=c(2,3), FUN=cumsum)
-gamma <- apply(X = gamma_drift, MARGIN=c(2,3,4), FUN=cumsum)
+posterior <- list()
+for (var in vars) {
+    # dim(var.get.nc(nc, var)) = (..., draws, chains)
+    posterior[[var]] <- var.get.nc(nc, var)
+    print(dim(var.get.nc(nc, var)))
+}
 
-# alpha_age = jnp.cumsum(alpha_age_drift, -3)
-# beta_s3_cum = jnp.outer(beta_s3, jnp.arange(N_t))[jnp.newaxis, :, :]
-# gamma = jnp.pad(jnp.cumsum(gamma_drift, -1), [(0, 0), (0, 0), (1, 0)])
-# latent_rate = alpha_s3 + alpha_age + beta_s3_cum + xi + gamma
+# relevant line from the file
+# latent_rate = slope_cum + age_effect + age_time_effect
+posterior$age_effect <- apply(X = posterior$age_drift, MARGIN = c(2, 3), FUN = cumsum)
+posterior$age_time_effect <- apply(X = posterior$age_time_drift, MARGIN = c(2, 3, 4), FUN = cumsum)
 
 latent_rate <- array(
   data = NA,
-  dim = c(19, 6791, 18, 250, 4),
+  dim = c(N_age, N_t, N_draws, N_chains),
   dimnames = list(
-    c(c(0, 1), seq(5, 85, 5)),
-    1:6791,
-    2002:2019,
-    1:250,
-    1:4
+    ages,
+    time,
+    1:N_draws,
+    1:N_chains
   )
 )
 
-for (a in 1:19) {
-  for (s in 1:6791) {
-    latent_rate[a, s, 1, ,] = alpha_s3[s,,] + alpha_age[a,,] + xi[s, a,,]
-    for (t in 2:18) {
-      latent_rate[a, s, t, ,] = alpha_s3[s,,] + alpha_age[a,,] + beta_s3[s,,]*(t-1) + xi[s, a,,] + gamma[t-1,a,,]
-    }
+for (a in 1:N_age) {
+  # first year
+  latent_rate[a, 1, , ] <- posterior$age_effect[a, , ]
+  # all other years
+  for (t in 2:N_t) {
+    latent_rate[a, t, , ] <- posterior$slope * (t - 1) + posterior$age_time_effect[t-1, a, , ]
   }
 }
 
-saveRDS(
-  apply(X = latent_rate, MARGIN = c(1,2,3), FUN = median),
-  "G:/Small Area Methodology 2/numpyro/MSOA_female_nested_as_at_rate_median.rds"
+save_rds(
+  # optionally transform back to outcome space
+  plogis(latent_rate),
+  "output/model_age_time_interaction_rate.rds"
 )
-
-saveRDS(
-  apply(X = plogis(latent_rate), MARGIN = c(1,2,3), FUN = (function(x) quantile(x, p = 0.975) - quantile(x, p = 0.025))),
-  "G:/Small Area Methodology 2/numpyro/MSOA_female_nested_as_at_rate_CI.rds"
-)
-
-generate_stratified_samples <- function(
-    strat_df,
-    posterior) {
-  linear_predictor <-
-    as.matrix(rep(1, nrow(strat_df))) %*% posterior$`(Intercept)` +
-    as.matrix(strat_df$sex_idx) %*% posterior$sex_idx +
-    as.matrix(strat_df$p_cell) %*% posterior$p_cell +
-    posterior$hh_size_bucket[to_int(strat_df$hh_size_bucket), ] +
-    posterior$area_idx[strat_df$area_idx, ] +
-    posterior$hhh_edu[to_int(strat_df$hhh_edu), ] +
-    posterior$h_water_source_2way[to_int(strat_df$h_water_source_2way), ] +
-    posterior$h_toilet_type_2way[to_int(strat_df$h_toilet_type_2way), ] +
-    posterior$week_idx[strat_df$week_idx, ]
-
-  return(plogis(linear_predictor))
-}
 ```
+
+## Calculating health outcomes
+
+Often, we don't present age-standardised death rates
+
+Examples for life expectancy, probability of dyings, age-standardised death rates
