@@ -1,4 +1,4 @@
-__Be friendly and generous as well as smart__. You're obviously very smart, but being friendly and generous to other members really engender a good group atmosphere.  
+__Be friendly and generous as well as smart__. You're obviously **very** smart, but being friendly and generous to other members really engender a good group atmosphere.
 
 __Communication is key__. Please try and stay as visible and engaged as possible (in person or remote is totally fine) while working. 
 
