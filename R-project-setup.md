@@ -15,7 +15,7 @@ This hooks have helpful controls to help you format R files, remove excess white
 You can remove the hooks at any time using `rm -rf .git/hooks`.
 The same goes for the GitHub workflow that tests the pre-commit checks `rm -rf .github/workflows`.
 
-3. `cd` into and open up an `R` session (probably through `analysis/analysis.qmd`, but also you can create an `FILE_NAME.R` file in the `R` folder and run from there). [`renv`](https://rstudio.github.io/renv/articles/renv.html) is used for package dependency management and reproducibility. Run `renv::restore()` before running the scripts (you will need to run `install.packages('renv')` in your base `R` distribution).
+3. `cd` into and open up an `R` session (probably through `analysis/analysis.qmd`, but also you can create an `FILE_NAME.R` file in the `R` folder and run from there). [`renv`](https://rstudio.github.io/renv/articles/renv.html) is used for package dependency management and reproducibility. Run `renv::restore()` before running the scripts (you will need to run `install.packages('renv')` in your base `R` distribution). It's also worth running `pre-commit run --all-files` to make sure `pre-commit` is working as expected.
 
 ### Setting up GitHub as a remote
 
