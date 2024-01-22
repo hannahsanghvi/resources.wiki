@@ -155,5 +155,5 @@ grid <- grid |> select(-contains("_effect"), -death_rate)
 
 grid <- grid |> arrange(fips, year, age, race)
 
-write_csv(populations, "simulated_deaths_race.csv")
+write_csv(grid, "simulated_deaths_race.csv")
 ``` 
