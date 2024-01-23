@@ -43,7 +43,7 @@ Normal (not appropriate for count data, but maybe for continuous environmental v
 
 ```python
 mean = # effects making up (identity-transformed (not)) mean
-sigma = numpyro.sample("sigma", dist.HalfNormal(5.0)
+sigma = numpyro.sample("sigma", dist.HalfNormal(5.0))
 
 with numpyro.plate("N", size=N):
     mu = mean[...]
