@@ -12,6 +12,7 @@
     - [Bayesian models in numpyro](Bayesian-models-in-numpyro)
     - [Postprocessing model estimates](Postprocessing-model-estimates)
     - [Simulating mortality data](Simulating-mortality-data)
+    - [Processing shape data](Processing-shape-data)
   - Mental health
   - Aging 
   - Disparities
