@@ -13,7 +13,7 @@
     - [Postprocessing model estimates](Postprocessing-model-estimates)
     - [Simulating mortality data](Simulating-mortality-data)
     - [Processing shape data](Processing-shape-data)
-  - [Fixing defunct US county codes](Fixing-defunct-US-county-codes)
+    - [Fixing defunct US county codes](Fixing-defunct-US-county-codes)
   - Mental health
   - Aging 
   - Disparities
