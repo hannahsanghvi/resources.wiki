@@ -22,7 +22,7 @@
       - Do I need IRB?
       - RASCAL
    - Document templates
-      - Goals planning
+      - [Goals planning](Goals-planning)
       - Manuscripts
    - PhD student milestones
    - Outreach
