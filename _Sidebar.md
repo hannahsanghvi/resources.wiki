@@ -1,7 +1,7 @@
 - [Home](Home)
 - [Onboarding](Onboarding)
 - Brief overview of the lab
-- About the lab
+- [About the lab](About-the-lab)
    - [Vision and values](Vision-and-values)
    - Lab members
 - Research
