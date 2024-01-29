@@ -1,5 +1,7 @@
 ## SPARK Lab NYC Wiki
 
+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
+
 (S)ustainable (P)ublic health through (A)dvocacy (R)esilience and (K)nowledge.
 
 This is the lab wiki. For more info about our team, research, blog and publications see [sparklabnyc.github.io](https://sparklabnyc.github.io/).
