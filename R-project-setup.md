@@ -9,6 +9,7 @@ We will use the [`sparklabnyc/cookiecutter-r-project`](https://github.com/sparkl
 
 1. Create a new environment with `mamba create --name cookiecutter-env cookiecutter pre-commit`. Activate this environment with `mamba activate cookiecutter-env`.
 2. In the folder you want the project, run `cookiecutter gh:sparklabnyc/cookiecutter-r-project`. You will be prompted to answer a series of questions about your project, which will help fill out the template.
+    - You'll have to fill out the `README.md` yourself. The table of files should be filled out manually. The file tree can be done manually or using [tree](https://formulae.brew.sh/formula/tree) with the command `tree -L 2`.
 
 Note, in the background, `git init` and `pre-commit install` have been called.
 This hooks have helpful controls to help you format R files, remove excess whitespace and prevents you tracking very large files which bloat git folders.
