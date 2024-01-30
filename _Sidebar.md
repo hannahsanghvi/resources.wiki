@@ -14,6 +14,7 @@
     - [Simulating mortality data](Simulating-mortality-data)
     - [Processing shape data](Processing-shape-data)
     - [Fixing defunct US county codes](Fixing-defunct-US-county-codes)
+    - [Plotting model outcomes on a map](Plotting-model-outcomes-on-a-map)
   - Mental health
   - Aging 
   - Disparities
