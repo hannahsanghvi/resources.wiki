@@ -30,8 +30,8 @@ __hazardous heat incarcerated 2024 01 30 RMP.docx__
 
 __hazardous heat incarcerated 2024 01 30 RMP XYZ ABC.docx__
 
-then tidy it up and call it
+then tidy it up and call it whatever the new date is, say if it is now February 5th 2024:
 
-__hazardous heat incarcerated 2024 01 31.docx__
+__hazardous heat incarcerated 2024 02 05.docx__
 
 If we stick to this, we'll never have multiple parallel versions flying around, and the files should store in order in a folder! Please feel free to edit and suggest further changes to this system though, as nothing is ever perfect.
