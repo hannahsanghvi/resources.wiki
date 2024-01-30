@@ -89,7 +89,7 @@ data <- data |>
       fips == "51780" ~ "51083", # 12. Halifax County = Halifax County + South Boston City (merged)
       fips == "51620" ~ "51175", # 13. Southampton County = Southampton County + Franklin City
       fips == "51560" ~ "51005", # 14. Alleghany County = Alleghany County + Clifton Forge City (merged)
-      fips == "51700" ~ "51199", # 8. York County = York County + Newport News City
+      fips == "51700" ~ "51199", # 15. York County = York County + Newport News City
       # other broken codes
       # fips == "05000" ~ "", # State code for Arkansas, no county
       # fips == "13999" ~ "", # Georgia resident of unknown county
