@@ -22,6 +22,7 @@
       - Do I need IRB?
       - RASCAL
    - Document templates
+      - [Document naming](Document-naming)
       - [Goals planning](Goals-planning)
       - Manuscripts
    - PhD student milestones
