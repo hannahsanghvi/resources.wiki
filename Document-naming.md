@@ -9,7 +9,8 @@ When you create document drafts (manuscripts, abstracts etc.) that will have sev
 * Please name the document with a brief title of the document and then the date. So if your document has a title 'Hazardous heat exposure among incarcerated people in the United States', and today's date is January 30th 2024, the name of the document (assuming it is a .docx file) should be something like:
 
 __hazardous heat incarcerated 2024 01 30.docx__
-__NAME YYYY MM DD.docx__
+
+i.e., __NAME YYYY MM DD.docx__
 
 * If you are saving a document which has more than one version on a given day, just add a number onto the next version, e.g.,:
 
