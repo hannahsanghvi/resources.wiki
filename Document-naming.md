@@ -12,9 +12,9 @@ __hazardous heat incarcerated 2024 01 30.docx__
 
 i.e., __NAME YYYY MM DD.docx__
 
-* If you are saving a document which has more than one version on a given day, just add a number onto the next version, e.g.,:
+* If you are saving a document which has more than one version on a given day, just add a letter onto the next version, e.g.,:
 
-__hazardous heat incarcerated 2024 01 30 2.docx__
+__hazardous heat incarcerated 2024 01 30B.docx__ etc.
 
 **2. Editing a document you have been sent and then sending back**
 
