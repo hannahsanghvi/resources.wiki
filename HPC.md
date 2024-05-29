@@ -38,7 +38,7 @@ The script will run the R script. The output will be written to a file in your c
     module load R/4.3.1
 
     # create output dir
-    OUTPUT_DIR="/burg/home/xx2416/wbg_tmax_census_tract/output/"
+    OUTPUT_DIR="/burg/home/path/to/your/project"
 
     # Command to execute R code using srun
     srun Rscript name_of_Rscript.R > ${OUTPUT_DIR}/routput_${TIMESTAMP} 2>&1
@@ -53,4 +53,55 @@ This job will create one output file name slurm-####.out, where the #'s will be 
 See the [Slurm Quick Start Guide](http://slurm.schedmd.com/quickstart.html) for a more in-depth introduction on using the Slurm scheduler.
 
 ## Tips in operating the Slrum
+### [Installing R Packages on Ginsburg](https://confluence.columbia.edu/confluence/display/rcs/Ginsburg+-+Job+Examples#GinsburgJobExamples-InstallingRPackagesonGinsburg)
 
+### Job Arrays
+Multiple copies of a job can be submitted by using a job array. The --array option can be used to specify the job indexes Slurm should apply.
+
+
+--array=<indexes> | -a <indexes> | Submit a job array. | #SBATCH -a 1-4 | See below for discussion of job arrays.
+-- | -- | -- | -- | --
+
+
+real example in the shell script file 
+
+    #SBATCH --array=1-100 
+    #SBATCH --ntasks=20 # How many jobs to run at the same time and the total number of jobs
+
+    # Extract the array index
+    array_index=$SLURM_ARRAY_TASK_ID
+
+We can also modify the desired index based on the setting array index, e.g.,
+    
+    desired_index=$((array_index + 1000))
+
+Command to execute R code using srun
+
+    srun Rscript /burg/home/name_of_Rscript.R $desired_index >> ${OUTPUT_DIR}/routput${desired_index} 2>&1
+
+Or
+
+    Rscript --vanilla name_of_Rscript.R ${SLURM_ARRAY_TASK_ID} > routput${SLURM_ARRAY_TASK_ID} 2>&1
+
+After making this change, in your R script, you should use:
+
+```R
+args <- commandArgs(trailingOnly=TRUE)
+index <- as.numeric(args[1])  # retrieve the 1st argument
+```
+You can also print the args to the standard output to double check
+
+```R
+cat("Arguments received:", args, "\n")
+```
+
+### Extract the failed tasks into an array
+Sometimes we might face failed or incomplete tasks for certain arrays due to memory or computational competency, we can apply the code below to retrieve the failed tasks into an array
+
+    # Step 1: Extract the failed tasks into an array
+    FAILED_TASKS=($(sacct -j job_id --format=JobID,State | grep FAILED | awk 'NR % 3 == 1' | awk -F'[_]' '{print $2}' | awk '{print $1}'))
+    
+    # Step 2: Convert the array to a comma-separated string
+    FAILED_TASKS_STR=$(IFS=,; echo "${FAILED_TASKS[*]}")
+
+    #SBATCH --array=${FAILED_TASKS_STR}
