@@ -2,6 +2,10 @@ Using Columbia's HPC
 
 [Ginsburg HPC Cluster User Guide](https://confluence.columbia.edu/confluence/display/rcs/Ginsburg+HPC+Cluster+User+Documentation)
 
+## Registering for Ginsburg account
+
+Please note that you are not automatically part of the Ginsburg HPC. If you want to access Ginsburg, please let Robbie know, and he will be able to cc you and write to the HPC administrator to be allowed access to Ginsburg. 
+
 ## Logging In
 You will need to use SSH (Secure Shell) to access the cluster.  Windows users can use [PuTTY](http://www.columbia.edu/acis/software/putty/) or [Cygwin](http://www.cygwin.com/). MacOS users can use the built-in Terminal application or [Cyberduck](https://cyberduck.io/).
 
