@@ -34,7 +34,7 @@ The SHARP Bayesian Modeling for Environmental Health Workshop was a series of in
 [Workshop Repository](https://github.com/sparklabnyc/sharp_bayesian_environmental_health_2023)   
 
 
-### Visions and Values
+## Visions and Values
 
 Be friendly and generous as well as smart. You're obviously very smart, but being friendly and generous to other members really engender a good group atmosphere.
 
