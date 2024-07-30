@@ -1,7 +1,7 @@
 - [Home](Home)
 - [Onboarding](Onboarding)
 - Brief overview of the lab
-- [About the lab](About-the-lab)
+- [About the lab: Projects and Values](About-the-lab)
    - Lab members
 - Research
   - Tropical cyclones 
