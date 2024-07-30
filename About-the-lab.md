@@ -3,7 +3,12 @@
 [Tuholske C, Lynch VD, Spriggs R, Ahn Y, Raymond C, Nigra AE, Parks RM (2024). Hazardous heat exposure among incarcerated people in the United States. Nature Sustainability](https://www.nature.com/articles/s41893-024-01293-y)  
 [Data and code availability](https://github.com/sparklabnyc/temperature_prisons_united_states_2024?tab=readme-ov-file)    
 Ongoing Subprojects:
-* AC Availability in Carceral Facilities
+* AC Availability in Carceral Facilities    
+
+
+**Gobal climate and nicotine absorption/green tobacco sickness**   
+[Ziska, L., & Parks, R. (2024). Recent and Projected Changes in Global Climate May Increase Nicotine Absorption and the Risk of Green Tobacco Sickness. Research square, rs.3.rs-3830008. https://doi.org/10.21203/rs.3.rs-3830008/v1](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10862958/)   
+[Data Availability](https://github.com/sparklabnyc/green_tobacco_sickness_climate_change_worldwide_2024)   
 
 **Project Title**    
 [Publication citation and link]    
