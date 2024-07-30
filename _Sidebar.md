@@ -2,12 +2,12 @@
 - [Onboarding](Onboarding)
 - Brief overview of the lab
 - [About the lab: Projects and Values](About-the-lab)
-   - Lab members
+   - [Lab members](https://sparklabnyc.github.io/site/the_team.html)
 - Research
   - Tropical cyclones 
   - Flooding
   - HEATE
-  - Bayesian modelling for environmental health
+  - Bayesian modeling for environmental health
     - [Bayesian models in numpyro](Bayesian-models-in-numpyro)
     - [Postprocessing model estimates](Postprocessing-model-estimates)
     - [Simulating mortality data](Simulating-mortality-data)
