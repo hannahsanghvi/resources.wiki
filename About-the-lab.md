@@ -1,6 +1,17 @@
 ### Current Projects
+**Hazardous heat exposure among incarcerated people in the United States:**     
+[Tuholske C, Lynch VD, Spriggs R, Ahn Y, Raymond C, Nigra AE, Parks RM (2024). Hazardous heat exposure among incarcerated people in the United States. Nature Sustainability](https://www.nature.com/articles/s41893-024-01293-y)  
+[Data and code availability](https://github.com/sparklabnyc/temperature_prisons_united_states_2024?tab=readme-ov-file)
+Ongoing Subprojects:
+* AC Availability in Carceral Facilities
 
-### Past Projects
+**Project Title**    
+[Publication citation and link]    
+[Data/code and links]    
+Ongoing Subprojects:   
+* Subproject 1         
+
+
 
 ### Visions and Values
 
