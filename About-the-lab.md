@@ -5,12 +5,22 @@
 Ongoing Subprojects:
 * AC Availability in Carceral Facilities    
 
-**Flooding and cause-specific mortality in the United States**  
-[Project Page](https://github.com/sparklabnyc/usa_floods_mortality_2024)
-     
+
 **Gobal climate and nicotine absorption/green tobacco sickness**   
 [Ziska, L., & Parks, R. (2024). Recent and Projected Changes in Global Climate May Increase Nicotine Absorption and the Risk of Green Tobacco Sickness. Research square, rs.3.rs-3830008. https://doi.org/10.21203/rs.3.rs-3830008/v1](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10862958/)   
 [Data Availability](https://github.com/sparklabnyc/green_tobacco_sickness_climate_change_worldwide_2024)   
+
+
+**Flooding and cause-specific mortality in the United States**  
+[Project Page](https://github.com/sparklabnyc/usa_floods_mortality_2024)
+     
+
+**Mortality Analysis**    
+[Project Page](https://github.com/sparklabnyc/nber_mortality_process_2024)     
+
+
+**ERA5 grids into national and sub-national boundaries worldwide**
+ [Project Page](https://github.com/sparklabnyc/ERA5-grids-into-national-subnational-boundaries-Worldwide)
 
 **Project Title**    
 [Publication citation and link]    
