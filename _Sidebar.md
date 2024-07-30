@@ -1,8 +1,7 @@
 - [Home](Home)
-- [Onboarding](Onboarding)
-- Brief overview of the lab
 - [About the lab: Projects and Values](About-the-lab)
    - [Lab members](https://sparklabnyc.github.io/site/the_team.html)
+- [Onboarding](Onboarding)
 - Research
   - Tropical cyclones 
   - Flooding
