@@ -23,6 +23,7 @@
    - Document templates
       - [Document naming](Document-naming)
       - [Goals planning](Goals-planning)
+      - [Project Management](Project-Management-Docs)
       - Manuscripts
    - PhD student milestones
    - Outreach
