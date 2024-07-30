@@ -1,4 +1,4 @@
-### Current Projects
+### Current Projects and Events
 **Hazardous heat exposure among incarcerated people in the United States:**     
 [Tuholske C, Lynch VD, Spriggs R, Ahn Y, Raymond C, Nigra AE, Parks RM (2024). Hazardous heat exposure among incarcerated people in the United States. Nature Sustainability](https://www.nature.com/articles/s41893-024-01293-y)  
 [Data and code availability](https://github.com/sparklabnyc/temperature_prisons_united_states_2024?tab=readme-ov-file)    
@@ -12,15 +12,15 @@ Ongoing Subprojects:
 
 
 **Flooding and cause-specific mortality in the United States**  
-[Project Page](https://github.com/sparklabnyc/usa_floods_mortality_2024)
+[Project Repository](https://github.com/sparklabnyc/usa_floods_mortality_2024)
      
 
 **Mortality Analysis**    
-[Project Page](https://github.com/sparklabnyc/nber_mortality_process_2024)     
+[Project Repository](https://github.com/sparklabnyc/nber_mortality_process_2024)     
 
 
 **ERA5 grids into national and sub-national boundaries worldwide**
- [Project Page](https://github.com/sparklabnyc/ERA5-grids-into-national-subnational-boundaries-Worldwide)
+ [Project Repository](https://github.com/sparklabnyc/ERA5-grids-into-national-subnational-boundaries-Worldwide)
 
 **Project Title**    
 [Publication citation and link]    
@@ -28,6 +28,10 @@ Ongoing Subprojects:
 Ongoing Subprojects:   
 * Subproject 1         
 
+### Past Projects and Events   
+**2023 Bayesian Modeling for Environmental Health Workshop**  
+The SHARP Bayesian Modeling for Environmental Health Workshop was a series of in-person lectures and interactive supervised lab sessions taking place August 14th-15th 2023.   
+[Workshop Repository](https://github.com/sparklabnyc/sharp_bayesian_environmental_health_2023)   
 
 
 ### Visions and Values
